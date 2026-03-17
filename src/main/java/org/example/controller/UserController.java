@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Calendar;
 import java.util.Date;
 

@@ -40,7 +40,8 @@ public class FlightRepository {
     public void save(Flight flight) {
         try (Session session = sessionFactory.openSession()) {
             session.beginTransaction();
-            session.saveOrUpdate(flight);
+            session.merge(flight);
+            session.getTransaction().commit();
         }
     }
 

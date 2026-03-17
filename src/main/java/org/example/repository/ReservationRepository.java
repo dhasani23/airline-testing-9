@@ -16,7 +16,7 @@ public class ReservationRepository {
     public void save(Reservation reservation) {
         try (Session session = sessionFactory.openSession()) {
             session.beginTransaction();
-            session.saveOrUpdate(reservation);
+            session.merge(reservation);
             session.getTransaction().commit();
         }
     } 

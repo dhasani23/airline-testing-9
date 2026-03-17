@@ -18,7 +18,7 @@ public class PassengerRepository {
     public Passenger save(Passenger passenger) {
         try (Session session = sessionFactory.openSession()) {
             session.beginTransaction();
-            session.saveOrUpdate(passenger);
+            session.merge(passenger);
             session.getTransaction().commit();
             return passenger;
         }

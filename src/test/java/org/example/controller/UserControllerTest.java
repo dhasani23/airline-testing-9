@@ -9,22 +9,20 @@ import org.example.repository.ReservationRepository;
 import org.example.service.FlightBooking;
 import org.example.service.FlightDetailsService;
 import org.example.service.UserService;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-import static org.powermock.api.mockito.PowerMockito.when;
+import static org.mockito.Mockito.when;
 
-@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = Main.class)
 @AutoConfigureMockMvc
 public class UserControllerTest {
@@ -40,7 +38,7 @@ public class UserControllerTest {
     private ReservationRepository reservationRepository;
     @Mock
     private FlightBooking flightBooking;
-    @Mock
+    @MockBean
     private UserService userService;
 
     @Autowired
